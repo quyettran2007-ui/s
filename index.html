@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Glassmorphism Speech Library | Military · Choices · Speaking Part 1 </title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, rgba(15, 25, 35, 0.92), rgba(5, 10, 18, 0.96)),
+                        url('https://images.pexels.com/photos/1631677/flag-usa-american-flag-military-1631677.jpeg?auto=compress&cs=tinysrgb&w=1600');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center 30%;
+            background-blend-mode: overlay;
+            padding: 2rem 1.5rem;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .tabs-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            color: #f0f3f8;
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-btn i { margin-right: 8px; }
+        .tab-btn.active {
+            background: rgba(255, 217, 102, 0.85);
+            color: #1e2a3a;
+            border-color: #FFD966;
+        }
+        .tab-btn:hover:not(.active) { background: rgba(255,255,240,0.25); transform: translateY(-2px); }
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active-tab { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+        .speeches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+            gap: 2rem;
+        }
+        .speech-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.3);
+            padding: 1.6rem;
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            color: #f0f3f8;
+        }
+        .speech-card:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.18); }
+        .topic {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border-left: 4px solid #FFD966;
+            padding-left: 0.9rem;
+            background: linear-gradient(120deg, rgba(255,217,102,0.2), transparent);
+            border-radius: 0 12px 12px 0;
+        }
+        .topic mark { background: rgba(255, 217, 102, 0.85); color: #1e2a3a; padding: 0 4px; border-radius: 8px; }
+        .point-text { font-size: 0.92rem; line-height: 1.5; margin-bottom: 0.9rem; }
+        .point-text strong { color: #FFE5A3; display: block; margin-bottom: 0.2rem; }
+        .highlight { background: rgba(255, 220, 120, 0.4); padding: 0 3px; border-radius: 6px; color: #FFF9E6; }
+        .personal-idea {
+            margin-top: 1.3rem;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            border-left: 3px solid #FFB347;
+        }
+        .idea-label { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; color: #FFD966; margin-bottom: 8px; }
+        .idea-text { font-size: 0.9rem; line-height: 1.45; font-weight: 500; color: #f5f5f0; }
+        .idea-text mark { background: #ffb347b3; color: #1e2a2f; border-radius: 8px; padding: 0 4px; }
+        .short-footer { font-size: 0.7rem; text-align: right; margin-top: 1rem; opacity: 0.7; font-style: italic; }
+        .qa-block { margin: 0.8rem 0; }
+        .question { font-weight: 700; color: #FFE5A3; font-size: 0.85rem; margin-bottom: 0.2rem; display: flex; gap: 8px; align-items: center; }
+        .answer { font-size: 0.88rem; line-height: 1.45; margin-left: 1.8rem; margin-bottom: 0.8rem; border-left: 2px solid rgba(255,215,130,0.5); padding-left: 0.7rem; }
+        .test-badge { display: inline-block; background: rgba(0,0,0,0.4); border-radius: 40px; padding: 0.2rem 0.8rem; font-size: 0.7rem; font-weight: 600; margin-bottom: 0.8rem; }
+        .header-section { text-align: center; margin-bottom: 2rem; }
+        .header-section h1 { font-size: 2.8rem; font-weight: 600; background: linear-gradient(135deg, #FFFFFF, #D4E0F0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        @media (max-width: 760px) { body { padding: 1rem; } .speeches-grid { grid-template-columns: 1fr; } .tab-btn { padding: 0.5rem 1rem; font-size: 0.85rem; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-section">
+        <h1><i class="fas fa-microphone-alt"></i> Complete Speaking Library</h1>
+        <p>TRẦN XUÂN QUYẾT</p>
+    </div>
+    <div class="tabs-container">
+        <button class="tab-btn active" data-tab="tab1"><i class="fas fa-shield-alt"></i> Part 3: Military</button>
+        <button class="tab-btn" data-tab="tab2"><i class="fas fa-clipboard-list"></i> Part 2: Best Choice</button>
+        <button class="tab-btn" data-tab="tab3"><i class="fas fa-comments"></i>  Part 1 </button>
+    </div>
+
+    <!-- TAB 1: MILITARY (original full sentences) -->
+    <div id="tab1" class="tab-content active-tab">
+        <div class="speeches-grid">
+            <div class="speech-card">
+                <div class="topic"><mark>“Uniforms create a sense of unity in the military”</mark></div>
+                <div class="point-text"><strong>First, showing pride in service.</strong> When soldiers wear the same uniform, they feel proud to serve their country. The uniform is a symbol of <mark class="highlight">honor</mark>.</div>
+                <div class="point-text"><strong>Second, building team spirit.</strong> A uniform makes everyone look like a team. When you see people wearing the same clothes, you know you are part of the same group. This helps soldiers work together and help each other. <mark class="highlight">Team spirit becomes stronger</mark>.</div>
+                <div class="point-text"><strong>Third, making everyone equal.</strong> No matter your background, in the military, when you put on the uniform, you are equal to your teammate. This reduces unfair feelings. Everyone is a <mark class="highlight">soldier first</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think uniforms also help build <mark>discipline</mark>. When you wear a uniform, you know you must follow the rules. You act more seriously and responsibly. It reminds you that you are not just an individual, but part of something bigger.</div></div>
+                <div class="short-footer">In short, military uniforms create unity by showing pride, building team spirit, making everyone equal, and encouraging discipline.</div>
+            </div>
+            <div class="speech-card"><div class="topic"><mark>“Teamwork is essential for military success”</mark></div><div class="point-text"><strong>First, working towards common goals.</strong> In the military, everyone has the same mission -- to protect their country and keep people safe. When soldiers work as a team, they focus on one common goal. No one works for themselves. This <mark class="highlight">makes the mission successful</mark>.</div><div class="point-text"><strong>Second, combining strengths.</strong> Each soldier has different skills. Some are good at shooting, some at driving, some at planning. When we work together, we combine our strengths. One soldier's weakness can be covered by another soldier's <mark class="highlight">strength</mark>.</div><div class="point-text"><strong>Third, relying on each other.</strong> In a battle or difficult situation, you cannot do everything by yourself. You need to trust your teammates. This trust and reliance make the team <mark class="highlight">unbreakable</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think teamwork also builds <mark>friendship and reduces fear</mark>. When you know your teammates will always help you, you feel braver. You are not alone.</div></div><div class="short-footer">In short, teamwork is essential for military success.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“The military protects our country in many ways”</mark></div><div class="point-text"><strong>First, defending against attacks.</strong> This is the most famous job of the military. When another country tries to attack us, the military fights back. Soldiers guard our borders, skies, and seas. Ready to protect from <mark class="highlight">danger</mark>.</div><div class="point-text"><strong>Second, keeping peace.</strong> Even when there is no war, the military helps keep peace. They stop conflicts and protect important events. This makes people feel <mark class="highlight">safe and calm</mark>.</div><div class="point-text"><strong>Third, helping in disasters.</strong> When a big disaster happens - like flood, earthquake - the military comes to help. They bring food, water, and medicine. Soldiers work day and night to <mark class="highlight">save lives</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think the military also protects our country by <mark>training young people</mark>. When young soldiers learn discipline, they become strong citizens to protect our country.</div></div><div class="short-footer">In short, the military protects our country in many ways.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“Mental strength is very important for soldiers”</mark></div><div class="point-text"><strong>First, making tough decisions.</strong> In the military, soldiers often face difficult situations. They may have to choose between two bad options. Mental strength helps soldiers <mark class="highlight">stay calm and think clearly when under pressure</mark>.</div><div class="point-text"><strong>Second, dealing with stress.</strong> Soldiers face a lot of stress. They work long hours, miss their families. All of this creates heavy stress. If a soldier is not mentally strong, stress can break them. But with mental strength, they can <mark class="highlight">control fear, manage emotions and keep doing their duty</mark>.</div><div class="point-text"><strong>Third, staying focused.</strong> In battle or during a mission, there are many distractions -- loud noises, smoke, fear, pain. Mental strength helps them <mark class="highlight">block out distractions and stay focused on the mission</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think mental strength also helps soldiers <mark>adapt to change</mark>. A mentally strong soldier can quickly accept new situations and find solutions. They don't give up or panic.</div></div><div class="short-footer">In short, soldiers need to be mentally strong.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“Advantages of living on a military base”</mark></div><div class="point-text"><strong>First, safe environment.</strong> A military base is very safe. There are guards at the gates, and only authorized people can enter. You don't have to worry too much about <mark class="highlight">strangers</mark>.</div><div class="point-text"><strong>Second, community support.</strong> On a military base, everyone understands military life. Neighbors help each other because they know the challenges like being <mark class="highlight">away from home</mark>.</div><div class="point-text"><strong>Third, close to work.</strong> When you live on base, your workplace is very near. You can walk just a few minutes to your duty station. This saves time and money. You can also go home for lunch or rest <mark class="highlight">quickly</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think living on a military base also helps build <mark>discipline and friendship</mark>.</div></div><div class="short-footer">In short, living on a military base has many advantages.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“Following the rules is very important for soldiers”</mark></div><div class="point-text"><strong>First, working together.</strong> When everyone follows the same rules, soldiers can work as one team. For example, if everyone wakes up at the same time and follows orders, everything runs <mark class="highlight">smoothly</mark>.</div><div class="point-text"><strong>Second, staying safe.</strong> Many rules are about safety. If a soldier breaks a safety rule, someone could get hurt. Following rules protects not only yourself but also your <mark class="highlight">teammate</mark>.</div><div class="point-text"><strong>Third, completing missions.</strong> A military mission has many steps. Rules tell soldiers what to do and when. If one soldier ignores a rule, the whole mission can <mark class="highlight">fail</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think following rules also builds <mark>discipline and trust</mark>. When every soldier follows the rules every day, they train their mind to be disciplined. Everyone trusts each other.</div></div><div class="short-footer">In short, soldiers need to follow rules. Rules are the foundation of a strong and successful military.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“The challenges of military life”</mark></div><div class="point-text"><strong>First, missing family.</strong> Soldiers often have to leave their families for a long time. They miss birthdays, holidays, and important moments. They cannot see their children grow up every day. This is an <mark class="highlight">emotional sacrifice</mark>.</div><div class="point-text"><strong>Second, moving frequently.</strong> Military families move very often. They have to pack everything, say goodbye to friends, and start a new life. Children change schools. This is <mark class="highlight">very tiring and stressful</mark>.</div><div class="point-text"><strong>Third, hard training.</strong> Soldiers have to train very hard. They wake up early, run long distances, carry heavy backpacks, and work in rain, heat, or snow. Training can be <mark class="highlight">painful and exhausting</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">Another challenge is the danger to <mark>mental health</mark>. Soldiers have to follow very strict rules all the time. They cannot be as free as ordinary people.</div></div><div class="short-footer">In short, military life is challenging but it is a great honor for soldiers because of serving their country.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“The military teaches important life skills”</mark></div><div class="point-text"><strong>First, leadership.</strong> In the military, even young soldiers learn how to lead. They learn to give clear orders, take responsibility, and take care of their team. These skills help soldiers become good managers, bosses, or team leaders later.</div><div class="point-text"><strong>Second, discipline.</strong> In the military, soldiers wake up early, clean equipment, and follow orders. They learn self-control and hard work. This discipline helps them in <mark class="highlight">school, work, and personal life</mark>.</div><div class="point-text"><strong>Third, time management.</strong> In the military, time is very important. Soldiers learn to be on time, plan their day, finish tasks quickly, and prioritize. This skill is <mark class="highlight">very useful for any job or study</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think the military also teaches <mark>teamwork and problem-solving</mark>. You learn to work with people from different backgrounds. These are life skills you cannot learn from books.</div></div><div class="short-footer">In short, the military teaches many important life skills that help soldiers succeed in their future careers and personal lives.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“Physical fitness is a key part of military training”</mark></div><div class="point-text"><strong>First, improving stamina.</strong> Stamina means how long you can keep going without getting tired. Soldiers may have to run, walk and fight for many hours. Physical training helps soldiers <mark class="highlight">build stamina</mark> so they can work hard for a long time.</div><div class="point-text"><strong>Second, weight management.</strong> Soldiers need to stay at a healthy weight. Being too heavy makes you slow; being too weak makes you unable to carry heavy things. Physical fitness helps soldiers <mark class="highlight">control their weight</mark> to move faster and perform better.</div><div class="point-text"><strong>Third, stress relief.</strong> Military life is very stressful. Physical fitness is a great way to reduce stress. It helps soldiers <mark class="highlight">forget worries, sleep better and stay mentally healthy</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think physical fitness also builds <mark>confidence and teamwork</mark> because when a soldier becomes stronger and faster, they feel proud of themselves.</div></div><div class="short-footer">In short, physical fitness is a key part of military training. A fit military is a strong military.</div></div>
+            <div class="speech-card"><div class="topic"><mark>“There are many benefits of joining the military”</mark></div><div class="point-text"><strong>First, serving the country.</strong> When you join the military, you protect your country, your family and your people. You feel proud because you are doing something meaningful. <mark class="highlight">Not many jobs give you that feeling</mark>.</div><div class="point-text"><strong>Second, learning valuable skills.</strong> In the military, you learn many useful skills. You learn leadership, discipline, time management and teamwork. The military is like a big school that teaches you <mark class="highlight">for free</mark>.</div><div class="point-text"><strong>Third, financial support.</strong> The military pays you a salary. You also get free housing, free education and free healthcare. This helps you and your family <mark class="highlight">live a stable life</mark>.</div><div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY IDEA</div><div class="idea-text">I think joining the military also gives you <mark>strong friendships and self-confidence</mark>. The friends you make become like brothers and sisters. You become more confident to face any challenge in life.</div></div><div class="short-footer">In short, joining the military has many benefits. That is why many young people choose this path.</div></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: BEST CHOICE (RESTORED ORIGINAL COMPLETE SENTENCES from the uploaded document) -->
+    <div id="tab2" class="tab-content">
+        <div class="speeches-grid">
+            <!-- 1. Cooking meal together (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“I think the best choice is to cook a meal together at home”</mark></div>
+                <div class="point-text"><strong>First,</strong> cooking together is fun and friendly. We can talk and laugh while we make the food. It feels like <mark class="highlight">a team activity</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> it is cheaper than going to the restaurant. We can buy food from the market and <mark class="highlight">save money</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> we can stay at home as long as we want. We don't have to rush. It gives us <mark class="highlight">complete freedom with our time</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">Going to a restaurant is nice but it can be noisy and expensive. Sightseeing is also good, but it depends on the weather. If it rains, the plan will be canceled. <mark>So I believe cooking a meal at home is the most comfortable and warm choice.</mark></div></div>
+                <div class="short-footer">vs restaurant · vs sightseeing → cozy & budget-friendly</div>
+            </div>
+            <!-- 2. Plane for Hanoi→Saigon (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“For a long trip from Hanoi to Saigon, I think the best choice is the plane”</mark></div>
+                <div class="point-text"><strong>First,</strong> it is very fast. It takes only about 2 hours. Whereas, the train or bus take <mark class="highlight">more than a day</mark>. That is a lot of time wasted.</div>
+                <div class="point-text"><strong>Second,</strong> the plane is more comfortable. You can sit in one place for a short time. On a bus or train, you feel tired and <mark class="highlight">your back hurts</mark> after many hours.</div>
+                <div class="point-text"><strong>Third,</strong> the train can be slow and bumpy. The plane avoids all that <mark class="highlight">discomfort</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text"><mark>So I believe that the plane is the most suitable choice. It is the smartest way to travel this long distance.</mark></div></div>
+                <div class="short-footer">plane ✓ train ✗ bus ✗ → speed + comfort</div>
+            </div>
+            <!-- 3. Wedding only close people (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“I think my brother should invite only close people to his wedding”</mark></div>
+                <div class="point-text"><strong>First,</strong> a wedding is a private and special day. You want to share it with the people who <mark class="highlight">really care about you</mark>. If you invite many people you don't know well, the feeling is not warm.</div>
+                <div class="point-text"><strong>Second,</strong> it can save money. Weddings cost a lot of money. If you invite everyone, the bill for food and drink will be <mark class="highlight">very high</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> the bride and groom can relax and have fun. They don't have to spend all night saying hello to <mark class="highlight">hundreds of strangers</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">Inviting all acquaintances makes the wedding feel like a big party without heart. <mark>So I believe that inviting only close people like family and true friends to the wedding is a meaningful option.</mark></div></div>
+                <div class="short-footer">intimate · budget · less stress → genuine celebration</div>
+            </div>
+            <!-- 4. Exercise for weight loss (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“The best choice for losing weight is to exercise regularly”</mark></div>
+                <div class="point-text"><strong>First,</strong> exercise helps you burn fat and make your body stronger. It is a <mark class="highlight">healthy way to change your body</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> when you exercise, your mood gets better. It helps you <mark class="highlight">reduce stress after a long workday</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> exercise gives you long-term results. Unlike quick fixes, regular exercise leads to <mark class="highlight">sustainable weight management</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">Skipping meals is bad for your health. Your body needs food for energy. If you skip meals, you feel weak and tired, and later you might eat too much. Using drugs is dangerous. Many pills have bad side effects and can hurt your body. <mark>So I believe that exercise is the most effective and scientific weight loss method.</mark></div></div>
+                <div class="short-footer">vs skipping meals · vs drugs → healthy & permanent</div>
+            </div>
+            <!-- 5. Beach holiday (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“The best choice for a holiday is a beach holiday”</mark></div>
+                <div class="point-text"><strong>First,</strong> the beach is very relaxing. You don't need a plan – you can lie on the sand, swim and <mark class="highlight">listen to the waves</mark>. It helps you forget about work and stress.</div>
+                <div class="point-text"><strong>Second,</strong> everyone likes the beach: both old people, young people and children. It is a <mark class="highlight">universal destination</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> you can try a lot of delicious seafood. Fresh coastal food is a <mark class="highlight">big bonus of beach holidays</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">A climbing holiday sounds tiring. You need a lot of energy and strong legs. I don't want to come back from a holiday feeling more tired than before. A sightseeing holiday can be busy and rushed. You have to wake up early and walk all day. <mark>So I think lying on a beach is the best way to rest.</mark></div></div>
+                <div class="short-footer">beach ✓ climbing ✗ sightseeing ✗ → pure relaxation</div>
+            </div>
+            <!-- 6. Reading book in evening (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“I think reading a book is the best choice to spend my evening”</mark></div>
+                <div class="point-text"><strong>First,</strong> reading is calm and quiet. It helps your brain slow down after a busy day. It is <mark class="highlight">easier to fall asleep after reading a book</mark> than after looking at a bright phone screen.</div>
+                <div class="point-text"><strong>Second,</strong> reading a book makes you smarter. You can <mark class="highlight">expand your knowledge</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> hanging out with friends is fun, but it takes energy. After a long day of work, I often feel too tired to go out and talk. Surfing the internet is easy, but it is a time waster. You watch many photos and videos for many hours, then you feel like you did nothing. Reading gives <mark class="highlight">relaxation with purpose</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text"><mark>So, a book is a perfect friend for the evening.</mark></div></div>
+                <div class="short-footer">book ✓ friends ✗ internet ✗ → calm + growth</div>
+            </div>
+            <!-- 7. Music show ticket gift (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“The best birthday gift for my friend is a music show ticket”</mark></div>
+                <div class="point-text"><strong>First,</strong> an experience like a concert makes a happy memory. A book might stay on a bookshelf, but a concert is something your friend will <mark class="highlight">remember for a long time</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> it shows you know your friend well. You have to know what kind of music they like. It feels <mark class="highlight">more personal than just giving money</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> if you go together, you can spend time together and have fun. It becomes a <mark class="highlight">shared experience</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">A book is nice but it is hard to choose the right one. Maybe your friend already read it or doesn't like the story. A shopping coupon is easy to give, but it feels a little cold. It is like saying "I was too busy to think of a real gift." <mark>So, a concert ticket is a meaningful gift.</mark></div></div>
+                <div class="short-footer">vs book · vs coupon → memorable & personal</div>
+            </div>
+            <!-- 8. Open-air market clothes (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“I think buying clothes at an open-air market is the best choice”</mark></div>
+                <div class="point-text"><strong>First,</strong> you can touch and see the clothes clearly. You can check the color and the material. In an online store, the clothes often <mark class="highlight">look different in real life</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> you can bargain for a better price. In a big shop, the price is fixed. In a market, you can ask the seller to lower the price. This <mark class="highlight">saves money</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> it is a local experience. You talk to the seller and see many kinds of people. It feels <mark class="highlight">authentic and lively</mark>.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">A shop in a mall is clean, but everything is more expensive. An online store is convenient, but the size is often wrong – you have to send it back and it takes a lot of time. <mark>So, the market is the best place to find a good deal.</mark></div></div>
+                <div class="short-footer">market ✓ mall ✗ online ✗ → value & authenticity</div>
+            </div>
+            <!-- 9. Buy house with 1 billion VND (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“If I won one billion VND, I would buy a house”</mark></div>
+                <div class="point-text"><strong>First,</strong> a house is something real and useful. You can live in it. You don't have to pay rent anymore, so it <mark class="highlight">saves a lot of money every month</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> a house usually increases in value over time. Land and houses become more expensive as years pass. It is a <mark class="highlight">safe way to keep the money</mark>.</div>
+                <div class="point-text"><strong>Third,</strong> it gives you a feeling of safety and home. No one can ask you to leave. That <mark class="highlight">sense of stability</mark> is priceless.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">Buying gold is not easy. The price goes up and down every day. You might lose money if you sell at the wrong time. Saving money in the bank is safe, but the interest is very low. The money just sits there and loses value because things become more expensive every year. <mark>So, a house is the smartest choice for the future.</mark></div></div>
+                <div class="short-footer">house ✓ gold ✗ bank savings ✗ → long-term security</div>
+            </div>
+            <!-- 10. Hotel location most important (original) -->
+            <div class="speech-card">
+                <div class="topic"><mark>“The most important thing when I choose a hotel is the location”</mark></div>
+                <div class="point-text"><strong>First,</strong> a good location saves time. If the hotel is near the city center or the beach, you can walk to many places. You don't waste hours sitting in a taxi or bus. That means <mark class="highlight">more time for enjoying your trip</mark>.</div>
+                <div class="point-text"><strong>Second,</strong> it is safer at night. If the hotel is in a busy area, you can go out for dinner and <mark class="highlight">walk back easily</mark> without worry.</div>
+                <div class="point-text"><strong>Third,</strong> it makes your holiday more fun. You can go back to your room to rest for a short time and then <mark class="highlight">go out again quickly</mark>. You never feel stranded.</div>
+                <div class="personal-idea"><div class="idea-label"><i class="fas fa-lightbulb"></i> MY CONCLUSION</div><div class="idea-text">A comfortable room is nice, but I only use the room to sleep and shower. A cheap price is good, but if the hotel is far away, you will spend the money you saved on taxi fares. <mark>So, the location is key to a good holiday.</mark></div></div>
+                <div class="short-footer">location > comfort > cheap price → convenience & joy</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: SPEAKING PART 1 (FULL 10 TESTS) - unchanged -->
+    <div id="tab3" class="tab-content">
+        <div class="speeches-grid">
+            <!-- TEST 1 -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 1 · Leisure & Hobby</div>
+                <div class="topic"><mark>Leisure activities & Hobby</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you have a lot of spare time?</div><div class="answer"><mark>Not really</mark>, because I’m quite busy with my studies and part-time work. However, I usually have some free time on weekends.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How do you spend your free time?</div><div class="answer">I love <mark>watching movies, reading books, and sometimes meeting up with friends</mark> for coffee. It helps me relax after a long week.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What leisure activities do people usually do in your hometown?</div><div class="answer">In my hometown, many people enjoy <mark>playing badminton, going for walks in the park, or visiting local markets</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you have any hobbies?</div><div class="answer">Yes, my main hobby is <mark>photography</mark>. I like capturing nature and city life.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How much time do you spend on your hobby?</div><div class="answer">I usually spend about <mark>2 to 3 hours per week</mark> on photography, mostly during weekends.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Is it important to have a hobby in your life?</div><div class="answer">Absolutely. A hobby gives you <mark>a sense of purpose and joy</mark>. It also helps reduce stress.</div></div>
+                <div class="short-footer">sample answers for test 1</div>
+            </div>
+            <!-- TEST 2 -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 2 · Movies & Media</div>
+                <div class="topic"><mark>Movies & Media</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you like watching movies?</div><div class="answer">Yes, I’m a big movie fan. I enjoy both <mark>action and romantic comedies</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Which do you prefer: watching movies at home or in the cinema?</div><div class="answer">I prefer <mark>watching at home</mark> because it’s more comfortable and I can pause anytime.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think watching films is a good way to spend free time?</div><div class="answer">Definitely. It’s <mark>entertaining and educational</mark> at the same time.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you enjoy watching television?</div><div class="answer">Sometimes. I like <mark>documentaries and news programs</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What TV programs do you like?</div><div class="answer">I enjoy <mark>nature documentaries and travel shows</mark>. They give me inspiration.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Are you still listening to the radio?</div><div class="answer">Rarely. Sometimes I listen to <mark>music stations while driving</mark>, but mostly I use music apps.</div></div>
+                <div class="short-footer">sample answers for test 2</div>
+            </div>
+            <!-- TEST 3: Reading & Music -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 3 · Reading & Music</div>
+                <div class="topic"><mark>Reading & Music</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What sorts of things do you read?</div><div class="answer">I mostly read <mark>novels, newspapers, and online articles</mark>. I like mystery and self-development books.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Where do you like to read?</div><div class="answer">I prefer reading in a <mark>quiet corner at home or in a library</mark>. A calm environment helps me focus.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Is reading important for you?</div><div class="answer">Yes, reading is <mark>very important</mark>. It expands my vocabulary, reduces stress, and improves my knowledge.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you like traditional music?</div><div class="answer">I do enjoy traditional music, especially <mark>folk songs from my country</mark>. They carry our culture and history.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What kinds of music do you like?</div><div class="answer">I like <mark>pop, acoustic, and indie music</mark>. My favorite artists are those with meaningful lyrics.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you play any musical instruments?</div><div class="answer">I can play a little bit of <mark>guitar</mark>. I’m not an expert, but it’s a fun hobby to relax.</div></div>
+                <div class="short-footer">sample answers for test 3</div>
+            </div>
+            <!-- TEST 4: Technology & Environment -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 4 · Technology & Environment</div>
+                <div class="topic"><mark>Technology & Environment</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How do you use technology in your everyday life?</div><div class="answer">I use my smartphone for <mark>communication, studying, and entertainment</mark>. Also my laptop for work and online courses.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think technology has made life easier or more complicated?</div><div class="answer">Overall, it has made life <mark>much easier</mark>. But sometimes too much technology can be distracting and complicated for older people.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What are the negative effects of using technology too much?</div><div class="answer">It can cause <mark>eye strain, lack of sleep, and reduce face-to-face communication</mark>. Also social media addiction is a real problem.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What do you do to help protect the environment?</div><div class="answer">I <mark>reduce plastic use, recycle, and save water and electricity</mark>. I also try to use public transport when possible.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Why is recycling important?</div><div class="answer">Recycling helps <mark>reduce waste, save natural resources, and lower pollution</mark>. It’s one of the easiest ways to protect our planet.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How can technology help solve environmental problems?</div><div class="answer">Technology can create <mark>renewable energy solutions, better recycling systems, and smart devices</mark> to monitor air and water quality.</div></div>
+                <div class="short-footer">sample answers for test 4</div>
+            </div>
+            <!-- TEST 5: Health & fitness, work-life balance -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 5 · Health & Fitness, Work-life balance</div>
+                <div class="topic"><mark>Health & Fitness + Work-life balance</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What do you do to stay healthy?</div><div class="answer">I <mark>exercise three times a week, eat balanced meals, and try to sleep early</mark>. I also drink plenty of water.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What are the challenges of maintaining a healthy lifestyle?</div><div class="answer">The biggest challenges are <mark>lack of time, stress, and temptation of junk food</mark>. It takes strong willpower.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think people nowadays are healthier than in the past?</div><div class="answer">I think <mark>not really</mark>. Modern lifestyles involve more sitting, fast food, and screen time, which leads to more health problems.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How do you manage your work-life balance?</div><div class="answer">I try to <mark>set clear boundaries</mark> between work and personal time. I also schedule breaks and weekends for hobbies and family.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think work-life balance is important?</div><div class="answer">Absolutely. Without balance, you risk <mark>burnout, health issues, and damaged relationships</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How do people in your country usually deal with stress from work?</div><div class="answer">Many people <mark>exercise, watch TV, meet friends, or travel on weekends</mark>. Some also practice meditation or yoga.</div></div>
+                <div class="short-footer">sample answers for test 5</div>
+            </div>
+            <!-- TEST 6: Pets & Fruits -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 6 · Pets & Fruits</div>
+                <div class="topic"><mark>Pets & Fruits</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What is your favourite pet?</div><div class="answer">My favourite pet is a <mark>dog</mark>. They are loyal, friendly, and great companions.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you have a pet at home?</div><div class="answer">Yes, I have a <mark>golden retriever named Max</mark>. He’s very playful and brings joy to our family.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What are the benefits of keeping pets?</div><div class="answer">Pets <mark>reduce stress, encourage exercise, and provide unconditional love</mark>. They also teach responsibility.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you like fruits? Why?</div><div class="answer">Yes, I love fruits because they are <mark>natural, sweet, and full of vitamins</mark>. They are a healthy snack.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What is your favourite fruit?</div><div class="answer">My favourite fruit is <mark>mango</mark>. It’s juicy, sweet, and reminds me of summer.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> How important is fruit to your health?</div><div class="answer">Fruits are <mark>very important</mark> because they provide essential vitamins, fiber, and antioxidants.</div></div>
+                <div class="short-footer">sample answers for test 6</div>
+            </div>
+            <!-- TEST 7: Meals of the day & Parks -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 7 · Meals of the day & Parks</div>
+                <div class="topic"><mark>Meals & Parks</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What is your favourite meal of the day?</div><div class="answer">I love <mark>dinner</mark> because the whole family gathers together and we share stories after a long day.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you cook it or someone else does it for you?</div><div class="answer">Usually my mother cooks, but sometimes I <mark>help or cook simple dishes</mark> myself.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What time are good to have meals?</div><div class="answer">It’s best to have <mark>breakfast before 8am, lunch around noon, and dinner before 7pm</mark> for good digestion.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you like to go to the park?</div><div class="answer">Yes, I enjoy going to the park for <mark>walking, jogging, or just sitting on a bench</mark> to enjoy nature.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do people go to parks in your area?</div><div class="answer">Yes, especially in the early morning and late afternoon. Many people <mark>exercise, walk their dogs, or have picnics</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What makes a good park?</div><div class="answer">A good park needs <mark>green spaces, clean paths, benches, playgrounds, and safety lighting</mark>.</div></div>
+                <div class="short-footer">sample answers for test 7</div>
+            </div>
+            <!-- TEST 8: Neighbors & House -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 8 · Neighbors & House</div>
+                <div class="topic"><mark>Neighbors & House</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you know the people who live next door to you?</div><div class="answer">Yes, I know my next-door neighbors quite well. We sometimes <mark>greet each other and share small gifts</mark> during holidays.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you get on well with your neighbors?</div><div class="answer">Generally yes. We are <mark>friendly and respectful</mark>. We help each other when needed, like collecting packages.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> In what way are neighbors helpful?</div><div class="answer">Neighbors can <mark>watch your house when you’re away, help in emergencies, or lend small items</mark>. It creates a safer community.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you live in a house or a flat?</div><div class="answer">I live in a <mark>flat</mark> in a big city. It’s comfortable and convenient but a bit small.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What are some disadvantages of living in an apartment?</div><div class="answer">Disadvantages include <mark>limited space, noise from neighbors, and lack of a private garden</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What do you want to change in your home?</div><div class="answer">I would like to <mark>add more natural light and a small balcony</mark>. Also I wish to have a bigger kitchen.</div></div>
+                <div class="short-footer">sample answers for test 8</div>
+            </div>
+            <!-- TEST 9: Learning languages & Computer games -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 9 · Learning languages & Computer games</div>
+                <div class="topic"><mark>Languages & Computer games</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What foreign language(s) do you study?</div><div class="answer">I study <mark>English</mark> because it’s an international language. I also learned a little bit of Korean for fun.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think that English is the most important language?</div><div class="answer">Yes, it is currently the most important for <mark>global communication, business, and the internet</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What do you find difficult about studying languages?</div><div class="answer">The hardest parts are <mark>grammar rules, pronunciation, and remembering new vocabulary</mark>.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you enjoy playing computer games? Why/why not?</div><div class="answer">I enjoy playing sometimes because they are <mark>entertaining and help me relax</mark>. But I don’t play too much.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> What kinds of games have you ever played? Why do you play these games?</div><div class="answer">I’ve played <mark>puzzle games and racing games</mark>. I play them to challenge my brain and have a little fun.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think computer games are good for small children? Why/why not?</div><div class="answer">Not really. Small children can get <mark>addicted, have less physical activity, and be exposed to violent content</mark>.</div></div>
+                <div class="short-footer">sample answers for test 9</div>
+            </div>
+            <!-- TEST 10: Jogging & Emails -->
+            <div class="speech-card">
+                <div class="test-badge"><i class="fas fa-microphone"></i> TEST 10 · Jogging & Emails</div>
+                <div class="topic"><mark>Jogging & Emails</mark></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you like jogging? Why/why not?</div><div class="answer">Yes, I like jogging because it’s a <mark>simple and effective way to stay fit</mark>. It also clears my mind.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you prefer to go jogging alone or in groups? Why?</div><div class="answer">I prefer jogging <mark>alone</mark> because I can set my own pace and listen to music. But sometimes group jogging is more motivating.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Is jogging a popular daily exercise in your country?</div><div class="answer">Yes, especially in the early morning, you can see many people jogging in parks or along riversides. It’s very common.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you often write emails? Why/why not?</div><div class="answer">I write emails mostly for <mark>work and university purposes</mark>. For personal communication, I prefer messaging apps.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Which do you prefer: letters or emails?</div><div class="answer">I prefer <mark>emails</mark> because they are instant, easy to organize, and environmentally friendly. But handwritten letters feel more romantic.</div></div>
+                <div class="qa-block"><div class="question"><i class="fas fa-question-circle"></i> Do you think emails will replace letters in the near future? Why/why not?</div><div class="answer">For everyday communication, yes. However, formal documents and personal sentimental letters will still exist. <mark>Emails are faster, but letters have emotional value</mark>.</div></div>
+                <div class="short-footer">sample answers for test 10</div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem; font-size: 0.8rem; color: rgba(255,245,200,0.6); backdrop-filter: blur(4px); padding: 0.7rem;">
+        <i class="fas fa-shield-heart"></i> Full 10 tests with sample answers | Glassmorphism design | Part 2 restored to original full sentences
+    </div>
+</div>
+<script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-tab');
+            tabs.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            contents.forEach(content => {
+                content.classList.remove('active-tab');
+                if (content.id === targetId) content.classList.add('active-tab');
+            });
+        });
+    });
+</script>
+</body>
+</html>
